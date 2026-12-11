@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Aura Book Hotel Services</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="css/admin.css?v=6">
+</head>
+<body>
+
+<!-- Log in -->
+<main id="login" class="login_wrap" hidden>
+  <form class="login_card" id="loginform" novalidate>
+    <img src="images/logo.svg" width="190" height="40" alt="Aura Book Hotel Services">
+    <h1>Admin sign in</h1>
+    <p class="mute">For hotel staff only.</p>
+    <label for="l-email">Email</label>
+    <input id="l-email" type="email" autocomplete="username" required>
+    <label for="l-pw">Password</label>
+    <input id="l-pw" type="password" autocomplete="current-password" required>
+    <div class="fe" id="l-err" role="alert"></div>
+    <button class="btn primary wide" id="l-btn" type="submit">Sign in</button>
+  </form>
+</main>
+
+<!-- The admin app -->
+<div id="shell" class="shell" hidden>
+  <aside class="side" id="side">
+    <div class="brand"><img src="images/logo.svg" width="170" height="36" alt="Aura Book"><span class="tag">ADMIN</span></div>
+    <nav class="nav" id="nav">
+      <a href="#dashboard" data-view="dashboard"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8v-6h-8zM13 3v6h8V3zM3 21h8v-6H3z"/></svg>Dashboard</a>
+      <a href="#bookings" data-view="bookings"><svg viewBox="0 0 24 24"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>Bookings<span class="pill" id="n-pending" hidden></span></a>
+      <a href="#calendar" data-view="calendar"><svg viewBox="0 0 24 24"><path d="M3 10h18M8 3v4M16 3v4M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM8 14h2M12 14h2M16 14h0M8 17h2M12 17h2"/></svg>Calendar</a>
+      <a href="#rooms" data-view="rooms"><svg viewBox="0 0 24 24"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 18h18M3 21v-3M21 21v-3M7 9V6h10v3"/></svg>Rooms &amp; add-ons</a>
+      <a href="#guests" data-view="guests"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Guests</a>
+      <a href="#site" data-view="site"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Website controls</a>
+      <a href="#legal" data-view="legal"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>Terms &amp; privacy</a>
+      <a href="#activity" data-view="activity"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Activity log</a>
+    </nav>
+    <div class="side_foot"><div class="who" id="who"></div><button class="btn ghost_d wide" id="logout" type="button">Log out</button></div>
+  </aside>
+  <section class="main">
+    <header class="top">
+      <button class="burger" id="burger" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <h1 id="title">Dashboard</h1>
+      <div class="top_r"><span class="mute small" id="updated"></span><button class="btn" id="refresh" type="button">Refresh</button></div>
+    </header>
+    <div id="view" class="view" aria-live="polite"></div>
+  </section>
+</div>
+
+<div id="modal" class="modal" hidden><div class="modal_box" role="dialog" aria-modal="true" id="modalbox"></div></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="js/supabase.js?v=2"></script>
+<script src="js/admin.js?v=10"></script>
+</body>
+</html>
