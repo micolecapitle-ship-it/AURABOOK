@@ -1,0 +1,223 @@
+/* Booking and login screens (used on book.html and login.html) */
+.booking{background:#fff;padding:60px 0 90px}
+#app{--line:#ddd;--mute:#737272;--ink:#2e2d2d;--acc:#8a6420;--bad:#b3261e;--ok:#2e7d4f;max-width:860px;margin:0 auto;color:var(--ink);font-size:15px}
+#app .mute{color:var(--mute);font-size:13px}
+#app .who{text-align:right;margin:0 0 10px}#app .who a{color:var(--acc);text-decoration:underline!important}
+#app .steps{display:flex;gap:6px;margin-bottom:22px;font-size:12px;overflow-x:auto}
+#app .steps div{flex:1;min-width:76px;padding:6px 4px;text-align:center;border-bottom:3px solid var(--line);color:var(--mute)}
+#app .steps .on{border-color:var(--acc);color:var(--ink);font-weight:600}
+#app .steps .done{border-color:var(--ok)}
+#app .card{background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px;box-shadow:0 0 13px rgba(14,14,13,.08)}
+#app h2{margin:0 0 16px;padding:0;font-size:22px;line-height:1.3;font-weight:600;color:var(--ink)}
+#app label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+#app input,#app select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:15px 'Poppins',sans-serif;height:46px}
+#app .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+#app button,#app .btn{display:inline-block;font:500 15px 'Poppins',sans-serif;padding:10px 22px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:all .3s;text-align:center}
+#app button:hover:not(:disabled),#app .btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+#app button.ghost,#app .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+#app button.ghost:hover:not(:disabled),#app .btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+#app button:disabled{opacity:.45;cursor:not-allowed}
+#app .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}
+#app .err{color:var(--bad);font-size:14px;margin:12px 0 0}
+#app .ok{color:var(--ok)}
+#app .room{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);padding:14px;margin-bottom:10px}
+#app .room.sel{border-color:var(--acc);outline:2px solid var(--acc)}
+#app .chk{display:flex;gap:10px;align-items:center;margin:8px 0;font-size:14px;color:var(--ink)}
+#app .chk input{width:auto;height:auto}
+#app table{width:100%;border-collapse:collapse;font-size:14px}
+#app td,#app th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+#app .tot td:last-child{white-space:nowrap}
+#app .tot tr:last-child td{font-weight:700;border-bottom:0}
+#app .wrap{overflow-x:auto}
+#app .badge{display:inline-block;padding:2px 10px;border:1px solid var(--acc);color:var(--acc);font-size:12px;text-transform:capitalize}
+#toast{display:none;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;max-width:min(560px,92vw);background:#2e2d2d;color:#fff;padding:14px 20px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.3);border-left:4px solid #b8893a}
+.page_head{background:#2e2d2d}
+.page_head h2{color:#fff;font-size:40px;padding:40px 0;font-weight:600;text-transform:uppercase;line-height:35px;text-align:center;margin:0}
+.room_box .pricing_box{padding:50px 30px 50px}
+.room_box .pricing_box_ti h3 strong{display:block;margin-top:6px}
+.room_box ul{list-style:none;padding:0;margin:0}
+.room_box li{padding:2px 0}
+.info_box{border:1px solid #ddd;padding:30px 20px;text-align:center;margin-bottom:30px;height:calc(100% - 30px)}
+.info_box i{font-size:34px;color:#b8893a;margin-bottom:14px}
+.info_box h3{font-size:22px;font-weight:700;color:#2e2d2d}
+.info_box p{margin:0}
+.loc_box h3{margin-top:0}
+.contact-note{font-size:14px;color:#737272;margin-top:-10px}
+@media(max-width:767px){.page_head h2{font-size:28px}}
+.nav_book{max-width:150px;height:40px;font-size:15px;padding:6px 0;float:right;margin-top:3px}
+@media(max-width:767px){.d_none_sm{display:none}}
+
+/* Login beside the Book Now button (desktop) or inside the menu (phones) */
+.header_actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px 16px;white-space:nowrap}
+.header_actions .nav_book{float:none;margin-top:0;flex:0 1 150px}
+.login_link{color:#2e2d2d;font-weight:500;font-size:15px;text-decoration:none!important;cursor:pointer}
+.login_link:hover{color:#b8893a}
+.user_hi{display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom;font-size:14px;color:#737272}
+.nav_auth_m{display:none}
+@media(max-width:767px){.nav_auth_m{display:list-item}.nav_auth_m .user_hi{max-width:none;color:#fff}.nav_auth_m .login_link{color:#b8893a}}
+#app .btn{text-decoration:none}
+
+/* Header: keep menu links on one line and give Log in + Book Now enough room */
+.navigation.navbar-dark .navbar-nav .nav-link{white-space:nowrap}
+@media(min-width:768px){.navigation.navbar{float:none;justify-content:flex-end}.navigation .navbar-collapse{justify-content:flex-end}.header_actions{flex-wrap:nowrap}}
+@media(min-width:1200px){.navigation.navbar-dark .navbar-nav .nav-link{padding:8px 14px}}
+@media(min-width:992px) and (max-width:1199px){.navigation.navbar-dark .navbar-nav .nav-link{padding:8px 8px;font-size:15px}}
+@media(min-width:768px){.navigation.navbar{margin-left:24px}}
+@media(min-width:768px) and (max-width:991px){
+ .header{padding:24px 20px}
+ .header .row{flex-wrap:nowrap}
+ .logo::before{width:250px;left:-20px}
+ .header .logo_section{flex:0 0 215px;max-width:215px}
+ .header .logo_section+div{flex:1 1 auto;max-width:none;width:auto}
+ .header .header_actions{flex:0 0 auto;max-width:none;width:auto;gap:12px}
+ .header_actions .nav_book{flex:0 0 110px;max-width:110px;font-size:14px}
+ .navigation.navbar{margin-left:20px}
+ .navigation.navbar-dark .navbar-nav .nav-link{padding:8px 6px;font-size:14px}
+ .navbar-expand-md .navbar-nav{padding-right:0}
+}
+@media(min-width:768px) and (max-width:880px){
+ .logo::before{width:225px}
+ .header .logo_section{flex-basis:190px;max-width:190px}
+ .navigation.navbar{margin-left:14px}
+ .navigation.navbar-dark .navbar-nav .nav-link{padding:8px 4px;font-size:13px}
+ .header .header_actions{gap:8px}
+ .header_actions .nav_book{flex-basis:92px;max-width:92px;font-size:13px}
+ .login_link{font-size:13px}
+}
+@media(max-width:767px){.header_actions{display:none!important}}
+
+/* Profile icon + menu in the top bar */
+.av_wrap{position:relative;display:inline-block;vertical-align:middle}
+.av_btn{width:42px;height:42px;border-radius:50%;border:2px solid #8a6420;padding:0;background:#8a6420;color:#fff;font:600 17px 'Poppins',sans-serif;cursor:pointer;overflow:hidden;display:flex;align-items:center;justify-content:center;line-height:1}
+.av_btn img{width:100%;height:100%;object-fit:cover;display:block}
+.av_btn:hover,.av_btn:focus{outline:none;box-shadow:0 0 0 3px rgba(184,137,58,.35)}
+.av_menu{position:absolute;right:0;top:52px;min-width:220px;background:#fff;border:1px solid #ddd;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:10000;text-align:left;white-space:normal}
+.av_menu[hidden]{display:none}
+.av_who{padding:12px 16px;border-bottom:1px solid #eee;display:flex;flex-direction:column;font-size:12.5px;color:#737272;word-break:break-all}
+.av_who strong{color:#2e2d2d;font-size:14px}
+.av_menu a{display:block;padding:10px 16px;color:#2e2d2d;font-size:14px;text-decoration:none!important}
+.av_menu a:hover{background:#2e2d2d;color:#fff}
+.nav_auth_m a.nav-link{display:block}
+
+/* Forms: red messages under fields, profile page */
+#app .fe{color:var(--bad);font-size:13px;margin:4px 0 0;min-height:0}
+#app .fe:empty{display:none}
+#app input.bad,#app textarea.bad{border-color:var(--bad);background:#fff7f6}
+#app textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:#fff;color:var(--ink);font:15px 'Poppins',sans-serif;resize:vertical}
+#app input:disabled{background:#f5f5f5;color:#737272}
+#app .av_row{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+#app .avatar_big{width:96px;height:96px;border-radius:50%;background:#8a6420;color:#fff;display:flex;align-items:center;justify-content:center;font:600 36px 'Poppins',sans-serif;overflow:hidden;flex:0 0 96px}
+#app .avatar_big img{width:100%;height:100%;object-fit:cover}
+#app .opt_head{font-size:15px;font-weight:600;margin:22px 0 2px;color:var(--ink)}
+
+/* Password show/hide toggle (selectors are specific enough to beat the global "#app button" style) */
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{padding-right:46px}
+#app .pw-wrap button.pw-toggle,#app .pw-wrap button.pw-toggle:hover:not(:disabled){position:absolute;top:0;right:0;width:46px;height:46px;padding:0;border:0;background:transparent;color:#000;font-size:18px;line-height:46px;cursor:pointer}
+#app .pw-wrap button.pw-toggle:focus-visible{outline:2px solid #000;outline-offset:-4px}
+
+/* Room cards with photos (home and Rooms & Rates pages) */
+.room_card{border:1px solid #e5e0d6;background:#fff;margin-bottom:30px;height:calc(100% - 30px);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .3s,transform .3s}
+.room_card:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-3px)}
+.room_img{aspect-ratio:4/3;overflow:hidden;background:#2e2d2d}
+.room_img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.room_card:hover .room_img img{transform:scale(1.04)}
+.room_body{padding:24px 24px 28px;text-align:center;display:flex;flex-direction:column;flex:1}
+.room_name{display:block;text-transform:uppercase;font-size:22px;font-weight:700;color:#2e2d2d;line-height:1.2}
+.room_price{font-size:34px;font-weight:700;color:#b8893a;margin-top:10px;line-height:1.1}
+.room_price small{font-size:14px;font-weight:400;color:#737272}
+.room_guests{margin:8px 0 10px;color:#737272}
+.room_body ul{list-style:none;padding:0;margin:0 0 20px}
+.room_body li{padding:2px 0}
+.room_body .read_more{margin:auto auto 0;max-width:180px;height:48px;padding:10px 0}
+
+/* Service boxes with photos (home and Services pages) */
+.we_box.has_photo{border:1px solid #e5e0d6;background:#fff;overflow:hidden;height:calc(100% - 30px);transition:box-shadow .3s,transform .3s}
+.we_box.has_photo:hover{box-shadow:0 10px 30px rgba(0,0,0,.12);transform:translateY(-3px)}
+.we_photo{aspect-ratio:4/3;overflow:hidden;background:#2e2d2d}
+.we_photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.we_box.has_photo:hover .we_photo img{transform:scale(1.05)}
+.we_box.has_photo h3{padding:20px 16px 6px;font-size:22px}
+.we_box.has_photo p{padding:0 16px 22px;margin:0}
+
+/* site banner set by the admin */
+.site_banner{background:#2e2d2d;color:#fff;text-align:center;padding:9px 16px;font:500 14px 'Poppins',sans-serif;border-bottom:2px solid #b8893a}
+/* My bookings */
+#app .bk_card{padding:20px}
+#app .bk_head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+#app .bk_ref{font-size:18px;letter-spacing:1px;color:var(--acc)}
+#app .bk_status{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12.5px;font-weight:600;background:#eee;color:#555}
+#app .bk_status.s_received{background:#fff1d6;color:#9a5b00}
+#app .bk_status.s_confirmed{background:#e6eefc;color:#1d4ed8}
+#app .bk_status.s_checked_in{background:#e1f4e9;color:#1b7a43}
+#app .bk_status.s_cancelled,#app .bk_status.s_closed{background:#fdecea;color:#b3261e}
+#app .bk_grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;font-size:14px}
+#app .bk_grid .mute{display:block;font-size:12px}
+#app button.danger{color:var(--bad);border-color:#e6b9b5}
+#app button.danger:hover:not(:disabled){background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+#app h2+.bk_card{margin-top:0}
+
+/* Header layout: menu links centred, Book Now first and the profile icon last (far right) */
+@media(min-width:768px){
+ .navigation.navbar{margin-left:auto;margin-right:auto;justify-content:center}
+ .navigation .navbar-collapse{justify-content:center}
+ .navigation .navbar-nav,.navbar-expand-md .navbar-nav{margin-right:0!important;padding-right:0}
+ .header_actions .nav_book{order:1}
+ .header_actions .auth_slot{order:2}
+}
+@media(min-width:1200px){
+ .header_actions{gap:6px 20px}
+}
+
+/* Terms and privacy pages */
+.legal{padding:40px 0 60px}
+.legal .container{max-width:860px}
+.legal h3{font-size:22px;font-weight:600;color:#2e2d2d;margin:30px 0 10px}
+.legal p,.legal li{font-size:16px;line-height:1.7;color:#555}
+.legal ul{list-style:disc outside;padding-left:24px;margin:0 0 10px}
+.legal li{list-style:disc outside;margin-bottom:6px}
+.legal p{margin:0 0 12px}
+.legal a{color:#8a6420}
+.legal .updated{color:#737272;font-size:14px;margin-bottom:0}
+.legal .demo_note{background:#faf8f4;border:1px solid #e5dfd2;border-left:4px solid #b8893a;padding:12px 16px;margin:16px 0 22px;font-size:15px;line-height:1.6;color:#555}
+
+#app .chk a{color:#8a6420;text-decoration:underline}
+#app .chk a:hover{color:#2e2d2d}
+
+/* Room photo in the booking Rooms step */
+#app .room_info{display:flex;gap:14px;align-items:center;min-width:0}
+#app .room_thumb{width:96px;height:72px;object-fit:cover;flex:none;background:#2e2d2d;display:block}
+@media(max-width:480px){#app .room_thumb{width:72px;height:54px}}
+
+/* Header: keep the centred menu clear of the dark logo block at every screen width */
+@media(min-width:768px){.header .logo_section+div{padding-left:25px}}
+@media(min-width:992px){.header .logo_section+div{padding-left:calc(15px + max(0px, 288px - 25vw))}}
+@media(min-width:992px) and (max-width:1099px){.navigation.navbar-dark .navbar-nav .nav-link{padding:8px 6px}}
+@media(min-width:992px) and (max-width:1049px){.navigation.navbar-dark .navbar-nav .nav-link{padding:8px 4px}}
+@media(min-width:1200px){.header .logo_section+div{padding-left:calc(15px + max(0px, 349px - 25vw))}}
+@media(min-width:1200px) and (max-width:1299px){.navigation.navbar-dark .navbar-nav .nav-link{padding:8px 10px}}
+
+/* Pictures replaced by the admin (home banner and About Us) are cropped to the same shape as the built-in picture */
+img[data-site-img].custom_pic{width:100%;height:auto;aspect-ratio:612/664;object-fit:cover}
+
+/* Confirmation window (replaces the browser's own confirm box) */
+body.dlg_open{overflow:hidden}
+.dlg_back{position:fixed;inset:0;z-index:9999;background:rgba(14,14,13,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:#fff;width:100%;max-width:420px;padding:28px 26px 22px;box-shadow:0 12px 40px rgba(14,14,13,.3);border-top:4px solid #b3261e;font-family:'Poppins',sans-serif;color:#2e2d2d}
+.dlg h3{margin:0 0 12px;font-size:20px;font-weight:600;line-height:1.3}
+.dlg p{margin:0 0 22px;font-size:15px;line-height:1.55;color:#4a4948}
+.dlg_btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.dlg_btns button{font:500 15px 'Poppins',sans-serif;padding:10px 20px;border:1px solid #2e2d2d;background:#2e2d2d;color:#fff;cursor:pointer;transition:all .2s}
+.dlg_btns button:hover{background:#8a6420;border-color:#8a6420}
+.dlg_btns .dlg_yes{background:#fff;color:#b3261e;border-color:#e6b9b5}
+.dlg_btns .dlg_yes:hover{background:#b3261e;border-color:#b3261e;color:#fff}
+.dlg_btns button:focus-visible{outline:2px solid #b8893a;outline-offset:2px}
+@media(max-width:480px){.dlg_btns button{width:100%}.dlg_btns{flex-direction:column-reverse}}
+
+/* Custom quantity add-ons: "How many" picker beside the add-on */
+#app .qty_row{flex-wrap:wrap;gap:6px 18px}
+#app .qty_pick{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:14px}
+#app .qty_pick select{width:auto;height:38px;min-width:64px;padding:4px 8px}
+
+/* Step bar on phones: show only the numbers, plus the name of the current step */
+@media(max-width:600px){#app .steps div{min-width:0}#app .steps .sl{display:none}#app .steps .on .sl{display:inline}#app .steps .on{flex:2}}
